@@ -9,7 +9,8 @@ import SwiftUI
 
 // MARK: - CGPoint VectorArithmetic Conformance
 
-extension CGPoint: VectorArithmetic {
+extension CGPoint: @retroactive AdditiveArithmetic {}
+extension CGPoint: @retroactive VectorArithmetic {
     public static func -= (lhs: inout CGPoint, rhs: CGPoint) {
         lhs.x -= rhs.x
         lhs.y -= rhs.y

@@ -9,7 +9,8 @@ import SwiftUI
 
 // MARK: - CGSize VectorArithmetic Conformance
 
-extension CGSize: VectorArithmetic {
+extension CGSize: @retroactive AdditiveArithmetic {}
+extension CGSize: @retroactive VectorArithmetic {
     public static func -= (lhs: inout CGSize, rhs: CGSize) {
         lhs.width -= rhs.width
         lhs.height -= rhs.height
